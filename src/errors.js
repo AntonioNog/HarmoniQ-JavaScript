@@ -37,7 +37,8 @@ export class RepeatedQubit extends CircuitError {
 
 export class UnsupportedInQASM extends CircuitError {
   constructor(kind) {
-    super(`La compuerta ${kind} no tiene equivalente en OpenQASM 2.0`);
+    super(`La compuerta ${kind} no tiene equivalente en OpenQASM 2.0; `
+      + 'usa HQC, el formato nativo, que no pierde nada');
   }
 }
 

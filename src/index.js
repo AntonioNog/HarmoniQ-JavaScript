@@ -22,6 +22,10 @@ export { NoiseModel, TrappedIonCalibration } from './noise.js';
 export {
   DensityMatrix, LocalSimulator, Statevector, label, mulberry32,
 } from './simulator.js';
+export {
+  HQC_VERSION, HqcDocument, HqcError, formatAngle, fromHqc, fromHqcJson,
+  parseAngle, toHqc, toHqcJson,
+} from './hqc.js';
 export { toOpenQASM } from './qasm.js';
 export { CreditQuote, RunOptions, RunResult, Service } from './results.js';
 export {
