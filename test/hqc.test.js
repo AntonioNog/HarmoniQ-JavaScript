@@ -278,3 +278,21 @@ describe('HQC: JSON', () => {
     hq.HqcError);
   });
 });
+
+describe('clbits', () => {
+  // Regresión: el lector confundía "clbits ausente" con "clbits 0".
+  it('cero es cero y ausente vale qubits', () => {
+    for (const clbits of [0, 1, 3]) {
+      const c = new hq.QuantumCircuit(3, { clbits });
+      c.x(0);
+      const text = hq.toHqc(c);
+      assert.equal(hq.fromHqc(text).circuit.clbitCount, clbits);
+      assert.equal(hq.toHqc(hq.fromHqc(text).circuit), text);
+      const data = hq.toHqcJson(c);
+      assert.equal(hq.fromHqcJson(data).circuit.clbitCount, clbits);
+      assert.equal(hq.toHqcJson(hq.fromHqcJson(data).circuit), data);
+    }
+    const sin = 'harmoniq 1\ncircuit qubits 3\n\nx       q0 @0,0\n';
+    assert.equal(hq.fromHqc(sin).circuit.clbitCount, 3);
+  });
+});

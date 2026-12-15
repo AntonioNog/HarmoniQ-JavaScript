@@ -1,32 +1,29 @@
-# HarmoniQ · JavaScript
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/encabezado-oscuro.png">
+    <img src="assets/encabezado-claro.png" alt="HarmoniQ | JavaScript" width="820">
+  </picture>
+</p>
 
-[![Pruebas](https://github.com/AntonioNog/HarmoniQ-JavaScript/actions/workflows/test.yml/badge.svg)](https://github.com/AntonioNog/HarmoniQ-JavaScript/actions/workflows/test.yml)
+# HarmoniQ para JavaScript
 
-[Python](https://github.com/AntonioNog/HarmoniQ-Python) · [C++](https://github.com/AntonioNog/HarmoniQ-CPP) · [JavaScript](https://github.com/AntonioNog/HarmoniQ-JavaScript) · [Swift](https://github.com/AntonioNog/HarmoniQ-Swift)
-
-SDK de módulos ES para Node.js 18 o posterior. El simulador local funciona sin credenciales ni dependencias adicionales.
-
-```sh
-npm test
-```
-
-Desde la raíz, guarda este ejemplo como `bell.mjs` y ejecuta `node bell.mjs`.
+Programación cuántica en JavaScript: construye circuitos, simúlalos en el
+dispositivo y ejecútalos en hardware remoto con la misma API.
 
 ```js
-import * as hq from './src/index.js';
-const sim = hq.local({seed: 42});
-const run = await sim.run(hq.QuantumCircuit.bell(), {shots: 1024});
+import * as hq from 'harmoniq';
+
+const q = await hq.connect({ apiKey: 'qk_live_…' });
+const run = await q.run(hq.QuantumCircuit.bell(), { shots: 1024 });
 console.log(String(run.counts));
 ```
 
-## Formato nativo · [HQC 1](HQC.md)
-
-Guarda el circuito en **.hqc** para editarlo como texto o en **.hqcj** para intercambiar JSON. Ambas opciones conservan las posiciones de la rejilla. No requieren OpenQASM ni un servicio remoto. La exportación OpenQASM sigue disponible para herramientas externas.
+Sin dependencias: usa el `fetch` y el runner de pruebas que trae Node 18+.
 
 ## Instalación
 
 ```bash
-npm install github:AntonioNog/HarmoniQ-JavaScript
+npm install ./harmoniq-js
 ```
 
 ## Tres formas de empezar
@@ -187,11 +184,11 @@ hacia Qiskit, Cirq o tket.
 - **Round-trip exacto.** Compuertas, controles, ángulos, mediciones y rejilla
   vuelven idénticos. Los ángulos, bit a bit: comprobado con 50 010 valores,
   subnormales y extremos incluidos.
-- **El mismo archivo en los cuatro lenguajes**, byte por byte, en las dos
+- **El mismo archivo en los cinco lenguajes**, byte por byte, en las dos
   superficies. Por eso la serialización JSON está definida en la
   especificación y no delegada a la librería del lenguaje: si se delegara,
   Python escribiría `1.0` donde JavaScript escribe `1`.
-- **Cada puerto lee el archivo de los otros tres** y lo reescribe idéntico.
+- **Cada puerto lee el archivo de los otros cuatro** y lo reescribe idéntico.
 - **Errores con línea y columna.** Un archivo mal formado nunca produce un
   circuito a medias: o sale completo, o sale un error.
 
@@ -270,7 +267,7 @@ redacción de credenciales.
 - HQC no mejora la interoperabilidad y no pretende hacerlo: OpenQASM lo lee
   todo el ecosistema y eso es efecto de red. El puente a OpenQASM sigue ahí, y
   sigue siendo solo de salida: no hay lector de OpenQASM en ninguno de los
-  cuatro puertos.
+  cinco puertos.
 - Los ángulos parametrizados por nombre (`ry q0 angle=theta`) están reservados
   para HQC 2. La versión 1 los rechaza; no están implementados y no se simula
   que lo estén.

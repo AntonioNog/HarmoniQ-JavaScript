@@ -11,11 +11,11 @@ Las dos son **sin pérdida**: un circuito que pasa por cualquiera de ellas y
 vuelve es idéntico al original, compuerta por compuerta, ángulo por ángulo y
 celda por celda de la rejilla.
 
-Este documento es la referencia única: los cuatro puertos (Swift, Python,
-JavaScript, C++) implementan exactamente esto y producen el mismo archivo byte
-por byte para el mismo circuito, en las dos superficies. Está verificado con un
+Este documento es la referencia única: los cinco puertos (Swift, Python,
+JavaScript, C++, Kotlin) implementan exactamente esto y producen el mismo
+archivo byte por byte para el mismo circuito, en las dos superficies. Está verificado con un
 corpus compartido y con 50 010 ángulos de prueba, incluidos subnormales y
-extremos; además, cada puerto lee el archivo escrito por los otros tres y lo
+extremos; además, cada puerto lee el archivo escrito por los otros cuatro y lo
 reescribe idéntico.
 
 Hay una asimetría deliberada: Swift tipa la base, el método, la prioridad y el

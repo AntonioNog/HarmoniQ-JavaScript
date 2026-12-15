@@ -371,7 +371,7 @@ function readPairs(rest, line) {
 /** Lee el texto .hqc y devuelve el circuito con lo que lo acompañe. */
 export function fromHqc(text) {
   let qubits = null;
-  let clbits = 0;
+  let clbits = null;
   let name = null;
   const placed = [];
   const measurements = [];
@@ -441,7 +441,8 @@ export function fromHqc(text) {
       if (!('qubits' in values)) throw new HqcError("'circuit' necesita 'qubits'", number, 1);
       if (values.qubits <= 0) throw new HqcError('el circuito necesita al menos un cúbit', number, 1);
       qubits = values.qubits;
-      clbits = values.clbits ?? 0;
+      // Ausente vale lo mismo que qubits; cero es cero de verdad.
+      clbits = values.clbits ?? null;
     } else if (keyword === 'meta') {
       if (Object.keys(meta).length) throw new HqcError("la línea 'meta' aparece dos veces", number, 1);
       meta = readPairs(rest, number);
@@ -546,7 +547,9 @@ export function fromHqc(text) {
   }
   if (qubits === null) throw new HqcError("falta la línea 'circuit'", 1, 1);
 
-  const circuit = QuantumCircuit.restoring(qubits, clbits || qubits, placed, measurements, name);
+  const circuit = QuantumCircuit.restoring(
+    qubits, clbits === null ? qubits : clbits, placed, measurements, name,
+  );
   return new HqcDocument({ circuit, run, noise, meta });
 }
 
