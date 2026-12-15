@@ -1,0 +1,8 @@
+
+.DS_Store
+.env*
+node_modules/
+build/
+.pytest_cache/
+__pycache__/
+*.egg-info/

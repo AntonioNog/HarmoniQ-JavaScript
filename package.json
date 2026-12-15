@@ -1,0 +1,13 @@
+{
+  "name": "harmoniq",
+  "version": "1.0.0",
+  "description": "Programación cuántica en JavaScript: circuitos, simulador local con ruido y cliente de backend",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "author": "José Antonio Noguerón Méndez",
+  "license": "UNLICENSED",
+  "files": ["src", "README.md"]
+}
