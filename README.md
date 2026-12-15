@@ -5,6 +5,10 @@
   </picture>
 </p>
 
+<p align="center">
+  <a href="https://github.com/AntonioNog/HarmoniQ-JavaScript/actions/workflows/test.yml"><img src="https://github.com/AntonioNog/HarmoniQ-JavaScript/actions/workflows/test.yml/badge.svg" alt="Pruebas"></a>
+</p>
+
 # HarmoniQ para JavaScript
 
 Programación cuántica en JavaScript: construye circuitos, simúlalos en el
