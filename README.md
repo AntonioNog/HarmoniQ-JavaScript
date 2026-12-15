@@ -5,9 +5,8 @@
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://github.com/AntonioNog/HarmoniQ-JavaScript/actions/workflows/test.yml"><img src="https://github.com/AntonioNog/HarmoniQ-JavaScript/actions/workflows/test.yml/badge.svg" alt="Pruebas"></a>
-</p>
+[![Pruebas](https://github.com/AntonioNog/HarmoniQ-JavaScript/actions/workflows/test.yml/badge.svg)](https://github.com/AntonioNog/HarmoniQ-JavaScript/actions/workflows/test.yml)
+![Requisito](https://img.shields.io/badge/Node-18%2B-7293CB?style=flat&labelColor=3d4450)
 
 # HarmoniQ para JavaScript
 
