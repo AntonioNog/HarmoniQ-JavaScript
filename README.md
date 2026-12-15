@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/encabezado-oscuro.png">
-    <img src="assets/encabezado-claro.png" alt="HarmoniQ | JavaScript" width="820">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/encabezado-oscuro.svg">
+    <img src="assets/encabezado-claro.svg" alt="HarmoniQ | JavaScript" width="820">
   </picture>
 </p>
 
